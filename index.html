@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cabinet Juridique | Maître [Nom Prénom]</title>
+  <meta name="description" content="Template de site web one-page pour cabinet d'avocats au Maroc." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <style>
+    :root {
+      --color-navy: #1a2340;
+      --color-gold: #c9a84c;
+      --color-offwhite: #f8f6f1;
+      --color-charcoal: #2d2d2d;
+      --color-white: #ffffff;
+      --color-muted: #8b8e97;
+
+      --font-heading: "Playfair Display", serif;
+      --font-body: "Raleway", sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 26px;
+
+      --shadow-soft: 0 10px 26px rgba(26, 35, 64, 0.12);
+      --shadow-strong: 0 18px 36px rgba(26, 35, 64, 0.25);
+
+      --space-xs: 0.5rem;
+      --space-sm: 0.75rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --container: min(1160px, 92vw);
+      --transition: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--color-charcoal);
+      background: var(--color-white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: var(--space-3xl) 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--color-navy);
+      margin-bottom: var(--space-lg);
+    }
+
+    .section-title .accent {
+      color: var(--color-gold);
+      font-style: italic;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-charcoal);
+      font-weight: 700;
+      margin-bottom: var(--space-md);
+      position: relative;
+      padding-bottom: 0.35rem;
+    }
+
+    .section-label::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2px;
+      width: 0;
+      background: var(--color-gold);
+      transition: width 0.6s ease;
+    }
+
+    .in-view .section-label::after {
+      width: 100%;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      border-radius: 40px;
+      cursor: pointer;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      color: var(--color-navy);
+      background: var(--color-gold);
+      box-shadow: 0 8px 20px rgba(201, 168, 76, 0.45);
+      position: relative;
+      overflow: hidden;
+      animation: shimmerPulse 2.8s ease-in-out infinite;
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 90%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: skewX(-20deg);
+      animation: shimmerMove 2.8s linear infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(201, 168, 76, 0.55);
+    }
+
+    .btn-outline {
+      color: var(--color-white);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-3px);
+    }
+
+    .btn-navy {
+      background: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .btn-navy:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-hover {
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-strong);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(26, 35, 64, 0.97);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-inner {
+      width: var(--container);
+      margin-inline: auto;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--color-white);
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+    }
+
+    .logo i {
+      color: var(--color-gold);
+      font-size: 1.18rem;
+      border: 1px solid rgba(201, 168, 76, 0.5);
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.88rem;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.35rem;
+      width: 0;
+      height: 2px;
+      background: var(--color-gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-gold);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .menu-toggle {
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--color-white);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 13, 24, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      z-index: 998;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -310px;
+      width: min(82vw, 300px);
+      height: 100vh;
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: 6.5rem 1.5rem 1.5rem;
+      z-index: 999;
+      transition: right 0.35s ease;
+      box-shadow: -12px 0 28px rgba(0, 0, 0, 0.3);
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 0.98rem;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      padding-top: 76px;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(rgba(11, 17, 33, 0.65), rgba(11, 17, 33, 0.8)),
+        linear-gradient(125deg, #1a2340 5%, #2d2d2d 80%);
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(201, 168, 76, 0.16), transparent 30%),
+        radial-gradient(circle at 12% 80%, rgba(201, 168, 76, 0.08), transparent 32%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      width: var(--container);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+      position: relative;
+      z-index: 1;
+      padding: 3.3rem 0 2.2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.44rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.1rem, 6vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.06;
+      max-width: 760px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title .word {
+      opacity: 0;
+      transform: translateY(16px);
+      display: inline-block;
+      margin-right: 0.35ch;
+      animation: wordFadeIn 0.55s ease forwards;
+    }
+
+    .hero-title .accent {
+      color: var(--color-gold);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      max-width: 660px;
+      color: rgba(248, 246, 241, 0.9);
+      font-size: clamp(0.98rem, 2vw, 1.1rem);
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .hero-right {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .emergency-card {
+      background: var(--color-gold);
+      color: var(--color-navy);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.15rem;
+      max-width: 250px;
+      box-shadow: 0 15px 36px rgba(0, 0, 0, 0.28);
+      animation: floatSoft 3.6s ease-in-out infinite;
+      border: 1px solid rgba(26, 35, 64, 0.15);
+    }
+
+    .emergency-card h4 {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+
+    .emergency-card p {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .hero-experts {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #bfc3cd, #8f95a3);
+      border: 2px solid rgba(248, 246, 241, 0.9);
+      margin-right: -12px;
+      display: grid;
+      place-items: center;
+      color: rgba(26, 35, 64, 0.75);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .hero-experts span {
+      font-size: 0.88rem;
+      color: rgba(248, 246, 241, 0.9);
+    }
+
+    /* STATS */
+    .stats {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: 1.9rem 0;
+    }
+
+    .stats-grid {
+      width: var(--container);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: var(--font-heading);
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--color-gold);
+      line-height: 1.1;
+    }
+
+    .stat span {
+      font-size: 0.9rem;
+      color: rgba(248, 246, 241, 0.84);
+    }
+
+    /* EXPERTISE */
+    .expertise {
+      background: var(--color-offwhite);
+    }
+
+    .expertise .section-head {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto var(--space-xl);
+    }
+
+    .expertise-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .expertise-card {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid rgba(26, 35, 64, 0.08);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .expertise-card.featured {
+      background: var(--color-navy);
+      color: var(--color-white);
+      border-color: transparent;
+    }
+
+    .expertise-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(201, 168, 76, 0.2);
+      color: var(--color-navy);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .featured .expertise-icon {
+      color: var(--color-gold);
+      background: rgba(201, 168, 76, 0.15);
+    }
+
+    .expertise-card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
+      line-height: 1.2;
+    }
+
+    .expertise-card p {
+      font-size: 0.95rem;
+      color: inherit;
+      opacity: 0.9;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-images {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .image-card {
+      border-radius: var(--radius-md);
+      min-height: 220px;
+      background: linear-gradient(145deg, #d6d8df, #afb4c0);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(26, 35, 64, 0.1);
+    }
+
+    .image-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 100%;
+      background: var(--color-gold);
+    }
+
+    .image-card i {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 2.1rem;
+      color: rgba(26, 35, 64, 0.65);
+    }
+
+    .image-card img,
+    .news-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      max-width: 58ch;
+    }
+
+    .about-list {
+      list-style: none;
+      margin: 1.2rem 0 1.5rem;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+    }
+
+    .about-list i {
+      color: var(--color-gold);
+    }
+
+    /* CONSULTATION */
+    .consultation {
+      background: #344467;
+      color: var(--color-white);
+    }
+
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .consult-visual {
+      border-radius: var(--radius-lg);
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, rgba(10, 16, 31, 0.8), rgba(26, 35, 64, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .consult-visual i {
+      font-size: clamp(3.4rem, 8vw, 5.3rem);
+      color: var(--color-gold);
+    }
+
+    .consultation .section-label {
+      color: rgba(248, 246, 241, 0.9);
+    }
+
+    .consultation .section-title {
+      color: var(--color-white);
+    }
+
+    .consultation p {
+      color: rgba(248, 246, 241, 0.9);
+      margin-bottom: 1.4rem;
+      max-width: 60ch;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .step {
+      text-align: center;
+    }
+
+    .step-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 0.6rem;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 246, 241, 0.42);
+      display: grid;
+      place-items: center;
+      color: var(--color-gold);
+      font-size: 1.35rem;
+      transition: var(--transition);
+    }
+
+    .step:hover .step-icon {
+      transform: translateY(-6px);
+      border-color: var(--color-gold);
+    }
+
+    .step h4 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* FAQ */
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .accordion {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .acc-item {
+      border: 1px solid rgba(26, 35, 64, 0.14);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--color-white);
+    }
+
+    .acc-btn {
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      padding: 1rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      cursor: pointer;
+    }
+
+    .acc-btn i {
+      transition: transform 0.4s ease;
+      color: var(--color-gold);
+    }
+
+    .acc-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .acc-content p {
+      padding: 0 1rem 1rem;
+      color: #4a4d57;
+      font-size: 0.95rem;
+    }
+
+    .acc-item.open .acc-btn i {
+      transform: rotate(180deg);
+    }
+
+    .faq-aside {
+      background: var(--color-navy);
+      color: var(--color-white);
+      border-radius: var(--radius-md);
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .faq-aside i {
+      font-size: 4rem;
+      color: var(--color-gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .faq-aside h4 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    /* NEWS */
+    .news {
+      background: var(--color-offwhite);
+    }
+
+    .news-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .news-card {
+      background: var(--color-white);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid rgba(26, 35, 64, 0.08);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .news-image {
+      min-height: 180px;
+      background: linear-gradient(145deg, #d7d9df, #b8bdc9);
+      display: grid;
+      place-items: center;
+      color: rgba(26, 35, 64, 0.65);
+      font-size: 1.8rem;
+    }
+
+    .news-body {
+      padding: 1rem;
+    }
+
+    .news-date {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    .news-title {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      line-height: 1.25;
+      color: var(--color-navy);
+      margin-bottom: 0.9rem;
+    }
+
+    /* CONTACT BANNER */
+    .contact-banner {
+      background: var(--color-gold);
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .contact-banner h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3.8vw, 2.3rem);
+      color: var(--color-navy);
+      margin-bottom: 0.45rem;
+      font-weight: 600;
+    }
+
+    .contact-banner p {
+      margin-bottom: 1rem;
+      color: rgba(26, 35, 64, 0.85);
+      font-weight: 500;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding-top: 3rem;
+    }
+
+    .footer-grid {
+      width: var(--container);
+      margin-inline: auto;
+      display: grid;
+      gap: 1.7rem;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    }
+
+    .footer p {
+      color: rgba(248, 246, 241, 0.8);
+      font-size: 0.94rem;
+    }
+
+    .footer h5 {
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+      color: var(--color-white);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-links a {
+      display: block;
+      padding: 0.3rem 0;
+      color: rgba(248, 246, 241, 0.84);
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--color-gold);
+      transform: translateX(4px);
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .socials a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(248, 246, 241, 0.2);
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+    }
+
+    .socials a:hover {
+      color: var(--color-gold);
+      border-color: var(--color-gold);
+      transform: translateY(-4px);
+    }
+
+    .newsletter-form {
+      display: flex;
+      margin-top: 0.7rem;
+      border: 1px solid rgba(248, 246, 241, 0.22);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--color-white);
+      padding: 0.75rem 0.95rem;
+      font-size: 0.9rem;
+    }
+
+    .newsletter-form input::placeholder {
+      color: rgba(248, 246, 241, 0.6);
+    }
+
+    .newsletter-form button {
+      border: 0;
+      background: var(--color-gold);
+      color: var(--color-navy);
+      padding: 0.75rem 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(248, 246, 241, 0.16);
+      margin-top: 2rem;
+      padding: 1rem 0 1.2rem;
+    }
+
+    .footer-bottom .inner {
+      width: var(--container);
+      margin-inline: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: rgba(248, 246, 241, 0.75);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--color-gold);
+    }
+
+    @keyframes shimmerMove {
+      0% { left: -120%; }
+      100% { left: 140%; }
+    }
+
+    @keyframes shimmerPulse {
+      0%, 100% { box-shadow: 0 8px 20px rgba(201, 168, 76, 0.42); }
+      50% { box-shadow: 0 11px 24px rgba(201, 168, 76, 0.62); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes wordFadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.45fr 0.75fr;
+        align-items: center;
+      }
+
+      .hero-right {
+        justify-content: flex-end;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .expertise-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-images {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .consult-grid {
+        grid-template-columns: 0.82fr 1.2fr;
+      }
+
+      .faq-wrap {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+
+      .news-card {
+        grid-template-columns: 180px 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .expertise-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr 1.15fr;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .news-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#accueil" class="logo">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <!-- [PLACEHOLDER] Nom du cabinet -->
+        <span>Cabinet Juridique</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À Propos</a>
+        <a href="#domaines">Domaines</a>
+        <a href="#consultation">Consultation</a>
+        <a href="#faq">FAQ</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu mobile">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <aside class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À Propos</a>
+    <a href="#domaines">Domaines</a>
+    <a href="#consultation">Consultation</a>
+    <a href="#faq">FAQ</a>
+    <a href="#actualites">Actualités</a>
+    <a href="#contact">Contact</a>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero section reveal" id="accueil">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">
+            <i class="fa-regular fa-circle-check"></i>
+            <!-- [PLACEHOLDER] Année de fondation -->
+            <span>Cabinet Juridique depuis [ANNÉE]</span>
+          </div>
+
+          <!-- [PLACEHOLDER] Titre principal -->
+          <h1 class="hero-title" id="heroTitle">Votre Meilleur Allié Juridique au Maroc</h1>
+
+          <!-- [PLACEHOLDER] Texte d'introduction -->
+          <p class="hero-subtitle">
+            Notre équipe d'avocats dévoués vous accompagne à chaque étape de votre parcours juridique avec expertise et engagement.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#consultation" class="btn btn-primary">Consultation Gratuite</a>
+            <a href="#domaines" class="btn btn-outline">Nos Domaines</a>
+          </div>
+
+          <div class="hero-experts">
+            <div class="avatars" aria-hidden="true">
+              <div class="avatar">A</div>
+              <div class="avatar">B</div>
+              <div class="avatar">C</div>
+            </div>
+            <!-- [PLACEHOLDER] Libellé équipe -->
+            <span>Nos Experts Juridiques</span>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <article class="emergency-card card-hover">
+            <h4>Urgence ? Appelez maintenant</h4>
+            <!-- [PLACEHOLDER] Numéro d'urgence -->
+            <p>[+212 XXX-XXXXXX]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BAR -->
+    <section class="stats reveal" id="stats">
+      <div class="stats-grid">
+        <article class="stat stagger-item">
+          <!-- [PLACEHOLDER] Statistique années d'expérience -->
+          <strong class="counter" data-target="25">0</strong>
+          <span>Années d'Expérience</span>
+        </article>
+        <article class="stat stagger-item">
+          <!-- [PLACEHOLDER] Statistique affaires gagnées -->
+          <strong class="counter" data-target="320">0</strong>
+          <span>Affaires Gagnées</span>
+        </article>
+        <article class="stat stagger-item">
+          <!-- [PLACEHOLDER] Statistique avocats -->
+          <strong class="counter" data-target="18">0</strong>
+          <span>Avocats Experts</span>
+        </article>
+        <article class="stat stagger-item">
+          <!-- [PLACEHOLDER] Statistique clients satisfaits -->
+          <strong class="counter" data-target="640">0</strong>
+          <span>Clients Satisfaits</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="section expertise reveal" id="domaines">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">CE QUE NOUS FAISONS</span>
+          <h2 class="section-title">Nous Trouvons <span class="accent">Des Solutions</span> Pour Vos Affaires Juridiques</h2>
+        </div>
+
+        <div class="expertise-grid">
+          <article class="expertise-card card-hover stagger-item">
+            <div class="expertise-icon"><i class="fa-solid fa-people-roof"></i></div>
+            <h3>Droit de la Famille</h3>
+            <p>Divorce, garde d'enfants, successions et affaires familiales traitées avec empathie et rigueur.</p>
+          </article>
+
+          <article class="expertise-card featured card-hover stagger-item">
+            <div class="expertise-icon"><i class="fa-solid fa-briefcase"></i></div>
+            <h3>Droit des Affaires</h3>
+            <p>Création de sociétés, contrats commerciaux, protection de la propriété intellectuelle.</p>
+          </article>
+
+          <article class="expertise-card card-hover stagger-item">
+            <div class="expertise-icon"><i class="fa-solid fa-building-columns"></i></div>
+            <h3>Droit Immobilier</h3>
+            <p>Transactions immobilières, litiges fonciers, baux et copropriété.</p>
+          </article>
+
+          <article class="expertise-card card-hover stagger-item">
+            <div class="expertise-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+            <h3>Contentieux Civil</h3>
+            <p>Représentation devant les tribunaux, médiation et résolution de conflits civils.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section reveal" id="apropos">
+      <div class="container about-grid">
+        <div class="about-images">
+          <div class="image-card card-hover stagger-item">
+            <!-- [PLACEHOLDER] Image 1 du cabinet -->
+            <img src="assets/law1.png" alt="Cabinet Juridique - bureau" />
+          </div>
+          <div class="image-card card-hover stagger-item">
+            <!-- [PLACEHOLDER] Image 2 du cabinet -->
+            <img src="assets/law2.png" alt="Cabinet Juridique - équipe juridique" />
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label">À PROPOS DU CABINET</span>
+          <h2 class="section-title">Un Cabinet de Confiance <span class="accent">Fondé sur l'Excellence</span></h2>
+
+          <!-- [PLACEHOLDER] Description du cabinet -->
+          <p>
+            Depuis sa création, notre cabinet met l'expertise juridique, l'éthique professionnelle et la proximité client au cœur de sa mission.
+            Nous accompagnons particuliers et entreprises au Maroc avec une approche stratégique, humaine et orientée résultats.
+          </p>
+
+          <ul class="about-list">
+            <li><i class="fa-solid fa-circle-check"></i> Expertise Reconnue</li>
+            <li><i class="fa-solid fa-circle-check"></i> Approche Personnalisée</li>
+            <li><i class="fa-solid fa-circle-check"></i> Transparence Totale</li>
+            <li><i class="fa-solid fa-circle-check"></i> Résultats Prouvés</li>
+          </ul>
+
+          <a href="#contact" class="btn btn-navy">En Savoir Plus</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSULTATION -->
+    <section class="section consultation reveal" id="consultation">
+      <div class="container consult-grid">
+        <div class="consult-visual card-hover stagger-item">
+          <i class="fa-solid fa-balance-scale"></i>
+        </div>
+
+        <div>
+          <span class="section-label">OBTENEZ UN SOUTIEN JURIDIQUE</span>
+          <h2 class="section-title">Votre Consultation <span class="accent">Initiale</span></h2>
+
+          <!-- [PLACEHOLDER] Description consultation -->
+          <p>
+            Avec un engagement total envers l'intégrité et l'excellence, nous sommes votre partenaire de confiance dans le paysage juridique marocain.
+          </p>
+
+          <div class="steps">
+            <article class="step stagger-item">
+              <div class="step-icon"><i class="fa-solid fa-calendar-days"></i></div>
+              <h4>Prenez Rendez-vous</h4>
+            </article>
+            <article class="step stagger-item">
+              <div class="step-icon"><i class="fa-solid fa-comments"></i></div>
+              <h4>Conseil Expert Gratuit</h4>
+            </article>
+            <article class="step stagger-item">
+              <div class="step-icon"><i class="fa-solid fa-credit-card"></i></div>
+              <h4>Paiement Sécurisé</h4>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section reveal" id="faq">
+      <div class="container">
+        <span class="section-label">QUESTIONS FRÉQUENTES</span>
+        <h2 class="section-title">Nos <span class="accent">Experts</span> Répondent</h2>
+
+        <div class="faq-wrap">
+          <div class="accordion">
+            <article class="acc-item stagger-item">
+              <button class="acc-btn" aria-expanded="false">
+                Comment le cabinet gère-t-il les honoraires et les frais ?
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="acc-content">
+                <p>Nous adoptons une facturation transparente, clairement discutée lors de la consultation initiale. Les honoraires, frais éventuels et modalités de paiement sont expliqués en détail avant tout engagement.</p>
+              </div>
+            </article>
+
+            <article class="acc-item stagger-item">
+              <button class="acc-btn" aria-expanded="false">
+                Comment soumettre une demande auprès du tribunal ?
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="acc-content">
+                <p>Notre équipe vous guide étape par étape : constitution du dossier, vérification des pièces, dépôt auprès de la juridiction compétente et suivi des délais procéduraux.</p>
+              </div>
+            </article>
+
+            <article class="acc-item stagger-item">
+              <button class="acc-btn" aria-expanded="false">
+                Quels types de procurations juridiques existent ?
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="acc-content">
+                <p>Il existe principalement la procuration générale et la procuration spéciale. Nous vous aidons à choisir la forme la plus adaptée selon la portée des actes à accomplir.</p>
+              </div>
+            </article>
+
+            <article class="acc-item stagger-item">
+              <button class="acc-btn" aria-expanded="false">
+                Quel est le bon moment pour engager une procédure de divorce ?
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="acc-content">
+                <p>Il est recommandé de consulter le plus tôt possible afin d'évaluer votre situation, protéger vos droits et préparer une stratégie juridique adaptée aux enjeux familiaux et patrimoniaux.</p>
+              </div>
+            </article>
+          </div>
+
+          <aside class="faq-aside card-hover stagger-item">
+            <div>
+              <i class="fa-solid fa-user-tie"></i>
+              <!-- [PLACEHOLDER] Nom de l'avocat principal -->
+              <h4>Maître [Nom Prénom]</h4>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section class="section news reveal" id="actualites">
+      <div class="container">
+        <div class="news-head">
+          <div>
+            <span class="section-label">ACTUALITÉS &amp; BLOG</span>
+            <h2 class="section-title">Nos Dernières <span class="accent">Actualités</span></h2>
+          </div>
+          <a href="#actualites" class="btn btn-navy">Voir Plus</a>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card card-hover stagger-item">
+            <div class="news-image">
+              <!-- [PLACEHOLDER] Image article 1 -->
+              <img src="assets/law3.png" alt="Article juridique 1" />
+            </div>
+            <div class="news-body">
+              <!-- [PLACEHOLDER] Date article 1 -->
+              <div class="news-date">[Date]</div>
+              <h3 class="news-title">Engagement Communautaire et Plaidoyer Juridique au Maroc</h3>
+              <a href="#actualites" class="btn btn-primary">Lire Plus</a>
+            </div>
+          </article>
+
+          <article class="news-card card-hover stagger-item">
+            <div class="news-image">
+              <!-- [PLACEHOLDER] Image article 2 -->
+              <img src="assets/law1.png" alt="Article juridique 2" />
+            </div>
+            <div class="news-body">
+              <!-- [PLACEHOLDER] Date article 2 -->
+              <div class="news-date">[Date]</div>
+              <h3 class="news-title">Comment la Technologie Transforme le Secteur Juridique</h3>
+              <a href="#actualites" class="btn btn-primary">Lire Plus</a>
+            </div>
+          </article>
+
+          <article class="news-card card-hover stagger-item">
+            <div class="news-image">
+              <!-- [PLACEHOLDER] Image article 3 -->
+              <img src="assets/law2.png" alt="Article juridique 3" />
+            </div>
+            <div class="news-body">
+              <!-- [PLACEHOLDER] Date et année article 3 -->
+              <div class="news-date">[Date]</div>
+              <h3 class="news-title">Les Réformes du Droit des Affaires au Maroc en [Année]</h3>
+              <a href="#actualites" class="btn btn-primary">Lire Plus</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT BANNER -->
+    <section class="contact-banner reveal" id="contact">
+      <div class="container">
+        <h3>Besoin d'une Consultation Juridique ?</h3>
+        <p>Contactez-nous aujourd'hui — notre équipe est disponible pour vous aider.</p>
+        <a href="#contact" class="btn btn-navy">Nous Contacter</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer reveal">
+    <div class="footer-grid">
+      <div>
+        <a href="#accueil" class="logo">
+          <i class="fa-solid fa-scale-balanced"></i>
+          <!-- [PLACEHOLDER] Nom du cabinet -->
+          <span>Cabinet Juridique</span>
+        </a>
+        <!-- [PLACEHOLDER] Slogan du cabinet -->
+        <p style="margin-top: 0.85rem;">Nous naviguons vos défis juridiques. Votre succès est notre priorité.</p>
+        <div class="socials">
+          <!-- [PLACEHOLDER] Liens réseaux sociaux -->
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Menu</h5>
+        <div class="footer-links">
+          <a href="#accueil">Accueil</a>
+          <a href="#apropos">À Propos</a>
+          <a href="#domaines">Domaines</a>
+          <a href="#consultation">Consultation</a>
+          <a href="#faq">FAQ</a>
+          <a href="#actualites">Actualités</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Liens Rapides</h5>
+        <div class="footer-links">
+          <a href="#apropos">Nos Avocats</a>
+          <a href="#domaines">Domaines</a>
+          <a href="#actualites">Événements</a>
+          <a href="#consultation">Prise de Rendez-vous</a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Newsletter</h5>
+        <!-- [PLACEHOLDER] Texte newsletter -->
+        <p>Recevez nos dernières actualités juridiques.</p>
+        <form class="newsletter-form" action="#" method="post">
+          <!-- [PLACEHOLDER] Adresse email du visiteur -->
+          <input type="email" placeholder="Votre email" aria-label="Votre email" />
+          <button type="submit">S'abonner</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="inner">
+        <!-- [PLACEHOLDER] Année en cours -->
+        <p>© [ANNÉE] CABINET JURIDIQUE</p>
+        <div class="footer-bottom-links">
+          <a href="#">Politique de confidentialité</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">Accessibilité</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // NAVBAR background transition on scroll
+    const navbar = document.getElementById("navbar");
+    const onScrollNavbar = () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    };
+    window.addEventListener("scroll", onScrollNavbar);
+    onScrollNavbar();
+
+    // Mobile menu (slide from right + overlay)
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileOverlay = document.getElementById("mobileOverlay");
+    const mobileLinks = mobileMenu.querySelectorAll("a");
+
+    const closeMobileMenu = () => {
+      mobileMenu.classList.remove("active");
+      mobileOverlay.classList.remove("active");
+      document.body.style.overflow = "";
+    };
+
+    if (menuToggle) {
+      menuToggle.addEventListener("click", () => {
+        mobileMenu.classList.add("active");
+        mobileOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+    }
+
+    mobileOverlay.addEventListener("click", closeMobileMenu);
+    mobileLinks.forEach(link => link.addEventListener("click", closeMobileMenu));
+
+    // Hero heading word-by-word stagger animation (JS span wrapping)
+    const heroTitle = document.getElementById("heroTitle");
+    const wrapWords = (element) => {
+      const originalWords = element.textContent.trim().split(/\s+/);
+      element.innerHTML = "";
+      originalWords.forEach((word, index) => {
+        const span = document.createElement("span");
+        span.classList.add("word");
+        if (word.toLowerCase() === "maroc") {
+          span.classList.add("accent");
+        }
+        span.textContent = word;
+        span.style.animationDelay = `${0.08 * index + 0.1}s`;
+        element.appendChild(span);
+      });
+    };
+    wrapWords(heroTitle);
+
+    // Global fade-in-up observer + stagger delay for child cards
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("in-view");
+        const staggerItems = entry.target.querySelectorAll(".stagger-item");
+        staggerItems.forEach((item, idx) => {
+          item.style.transitionDelay = `${idx * 0.1}s`;
+          item.classList.add("in-view");
+        });
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Stats count-up animation using requestAnimationFrame
+    const counters = document.querySelectorAll(".counter");
+    let countersStarted = false;
+
+    const animateCounter = (el, target, duration = 1700) => {
+      let startTimestamp = null;
+      const startValue = 0;
+
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (target - startValue) + startValue);
+        el.textContent = `${value}+`;
+        if (progress < 1) requestAnimationFrame(step);
+      };
+
+      requestAnimationFrame(step);
+    };
+
+    const statsSection = document.getElementById("stats");
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !countersStarted) {
+          counters.forEach(counter => {
+            const target = Number(counter.dataset.target || 0);
+            animateCounter(counter, target);
+          });
+          countersStarted = true;
+          statsObserver.unobserve(statsSection);
+        }
+      });
+    }, { threshold: 0.35 });
+
+    statsObserver.observe(statsSection);
+
+    // FAQ accordion: smooth max-height + chevron rotation
+    const accItems = document.querySelectorAll(".acc-item");
+    accItems.forEach(item => {
+      const btn = item.querySelector(".acc-btn");
+      const content = item.querySelector(".acc-content");
+
+      btn.addEventListener("click", () => {
+        const isOpen = item.classList.contains("open");
+
+        accItems.forEach(other => {
+          other.classList.remove("open");
+          other.querySelector(".acc-btn").setAttribute("aria-expanded", "false");
+          other.querySelector(".acc-content").style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          content.style.maxHeight = content.scrollHeight + "px";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

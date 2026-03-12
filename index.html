@@ -79,7 +79,7 @@
     }
 
     .section {
-      padding: var(--space-3xl) 0;
+      padding: clamp(3.4rem, 7vw, var(--space-3xl)) 0;
       position: relative;
     }
 
@@ -226,7 +226,7 @@
     .nav-inner {
       width: var(--container);
       margin-inline: auto;
-      height: 76px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -239,7 +239,7 @@
       gap: 0.6rem;
       color: var(--color-white);
       font-family: var(--font-heading);
-      font-size: 1.45rem;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
     }
 
     .logo i {
@@ -312,7 +312,7 @@
       position: fixed;
       top: 0;
       right: -310px;
-      width: min(82vw, 300px);
+      width: min(86vw, 320px);
       height: 100vh;
       background: var(--color-navy);
       color: var(--color-white);
@@ -341,11 +341,12 @@
     /* HERO */
     .hero {
       min-height: 100vh;
-      padding-top: 76px;
+      padding-top: 70px;
       display: flex;
       align-items: center;
       background:
-        linear-gradient(rgba(11, 17, 33, 0.65), rgba(11, 17, 33, 0.8)),
+        linear-gradient(rgba(11, 17, 33, 0.68), rgba(11, 17, 33, 0.84)),
+        url("assets/law1.png") center center / cover no-repeat,
         linear-gradient(125deg, #1a2340 5%, #2d2d2d 80%);
       color: var(--color-white);
       position: relative;
@@ -370,7 +371,7 @@
       gap: 2.2rem;
       position: relative;
       z-index: 1;
-      padding: 3.3rem 0 2.2rem;
+      padding: 2.4rem 0 1.6rem;
     }
 
     .hero-badge {
@@ -392,7 +393,8 @@
       font-weight: 500;
       line-height: 1.06;
       max-width: 760px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.15rem;
+      text-wrap: balance;
     }
 
     .hero-title .word {
@@ -412,14 +414,19 @@
       max-width: 660px;
       color: rgba(248, 246, 241, 0.9);
       font-size: clamp(0.98rem, 2vw, 1.1rem);
-      margin-bottom: 1.65rem;
+      margin-bottom: 1.45rem;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-      margin-bottom: 2.2rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
+
+    .hero-cta .btn {
+      flex: 1 1 220px;
     }
 
     .hero-right {
@@ -433,7 +440,7 @@
       color: var(--color-navy);
       border-radius: var(--radius-md);
       padding: 1.2rem 1.15rem;
-      max-width: 250px;
+      max-width: 100%;
       box-shadow: 0 15px 36px rgba(0, 0, 0, 0.28);
       animation: floatSoft 3.6s ease-in-out infinite;
       border: 1px solid rgba(26, 35, 64, 0.15);
@@ -455,6 +462,7 @@
       display: inline-flex;
       align-items: center;
       gap: 0.85rem;
+      flex-wrap: wrap;
     }
 
     .avatars {
@@ -485,7 +493,7 @@
     .stats {
       background: var(--color-navy);
       color: var(--color-white);
-      padding: 1.9rem 0;
+      padding: 1.6rem 0;
     }
 
     .stats-grid {
@@ -493,7 +501,7 @@
       margin-inline: auto;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.2rem;
+      gap: 1rem;
       text-align: center;
     }
 
@@ -686,7 +694,7 @@
 
     .steps {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 0.9rem;
     }
 
@@ -779,7 +787,7 @@
       background: var(--color-navy);
       color: var(--color-white);
       border-radius: var(--radius-md);
-      min-height: 350px;
+      min-height: 250px;
       display: grid;
       place-items: center;
       text-align: center;
@@ -850,7 +858,7 @@
 
     .news-title {
       font-family: var(--font-heading);
-      font-size: 1.45rem;
+      font-size: clamp(1.28rem, 2.3vw, 1.45rem);
       line-height: 1.25;
       color: var(--color-navy);
       margin-bottom: 0.9rem;
@@ -889,7 +897,7 @@
       margin-inline: auto;
       display: grid;
       gap: 1.7rem;
-      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      grid-template-columns: 1fr;
     }
 
     .footer p {
@@ -983,10 +991,11 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
       font-size: 0.82rem;
       color: rgba(248, 246, 241, 0.75);
+      text-align: center;
     }
 
     .footer-bottom-links {
@@ -1022,6 +1031,10 @@
     }
 
     @media (min-width: 768px) {
+      .nav-inner {
+        height: 76px;
+      }
+
       .menu-toggle {
         display: none;
       }
@@ -1033,10 +1046,19 @@
       .hero-grid {
         grid-template-columns: 1.45fr 0.75fr;
         align-items: center;
+        padding: 3.2rem 0 2.2rem;
       }
 
       .hero-right {
         justify-content: flex-end;
+      }
+
+      .hero-cta {
+        width: auto;
+      }
+
+      .hero-cta .btn {
+        flex: 0 0 auto;
       }
 
       .stats-grid {
@@ -1055,12 +1077,25 @@
         grid-template-columns: 0.82fr 1.2fr;
       }
 
+      .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
       .faq-wrap {
         grid-template-columns: 1.2fr 0.8fr;
       }
 
       .news-card {
         grid-template-columns: 180px 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-bottom .inner {
+        justify-content: space-between;
+        text-align: left;
       }
     }
 
@@ -1079,6 +1114,37 @@
 
       .news-card {
         grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-title {
+        font-size: clamp(1.75rem, 9vw, 2.3rem);
+      }
+
+      .hero-badge {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .news-head {
+        align-items: start;
+      }
+
+      .news-head .btn {
+        width: 100%;
       }
     }
   </style>
